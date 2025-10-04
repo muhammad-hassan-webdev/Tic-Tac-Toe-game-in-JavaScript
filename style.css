@@ -1,0 +1,137 @@
+
+*{
+    font-family: 'Times New Roman', Times, serif;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+
+    width: 400px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;    
+    box-shadow: 0 0 10px rgba(0,0,0,.5);
+    text-align: center;
+   border: 2px solid black;
+}
+.container h1{
+    background: radial-gradient(circle, #ff0000, #0000ff );
+color: gold;
+border:greenyellow solid 3px darkgreen;
+    margin-bottom: 20px;
+}
+.game-board{
+    margin: 10px;
+    display: grid;
+    gap: 5px;
+   
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.cell{
+    width: 100px;
+    height: 100px;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+    font-size: 50px;
+    cursor: pointer;
+}
+.cell:hover{
+    background: lightgray;
+}
+#current-player{
+    
+    font-size: 20px;
+    color: darkblue;
+    font-weight: bold;
+
+    text-transform: uppercase;
+   
+ 
+  
+    line-height: 30px;
+    text-align: center;
+
+}
+.message{
+    display: flex;
+     justify-content: first baseline;
+
+
+}
+/* Winner highlight */
+.cell.winner {
+  position: relative;
+  background: #d4f7d4; /* light green highlight */
+}
+
+/* Horizontal line */
+.cell.winner.horizontal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 120%;
+  height: 5px;
+  background: red;
+  transform: translateY(-50%);
+}
+
+/* Vertical line */
+.cell.winner.vertical::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 5px;
+  height: 120%;
+  background: red;
+  transform: translateX(-50%);
+}
+
+/* Diagonal line (left-top to right-bottom) */
+.cell.winner.diagonal-left::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 171%; /* a bit more than 100% for full diagonal */
+  height: 5px;
+  background: red;
+  transform: rotate(45deg);
+  transform-origin: left top;
+}
+
+/* Diagonal line (right-top to left-bottom) */
+.cell.winner.diagonal-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 171%;
+  height: 5px;
+  background: red;
+  transform: rotate(-45deg);
+  transform-origin: right top;
+}
+#restart-btn{
+    background: darkblue;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#restart-btn:hover{
+    background: blue;
+    color: yellow;
+}
